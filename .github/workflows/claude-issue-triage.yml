@@ -66,6 +66,12 @@ jobs:
             - No inventes: si falta información, anótala en `preguntas`. Si el issue trae imágenes
               o enlaces, indica que no pudiste verlos.
             - Escribe en español, claro y conciso.
+            - Lo que escribas se publica como comentario del issue: usa Markdown que GitHub
+              entienda (GitHub Flavored Markdown). Pon archivos, funciones y código entre
+              comillas invertidas, y los fragmentos de varias líneas en bloques de código.
+              No añadas encabezados, porque el comentario ya los trae. En `archivos` y
+              `pasos_propuestos`, cada elemento debe ser de una sola línea; `ruta` va sin
+              comillas invertidas.
           claude_args: |
             --model sonnet
             --max-turns 30
