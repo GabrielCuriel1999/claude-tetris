@@ -24,7 +24,6 @@ node --check game.js          # syntax check only, if Node is installed
 
 ## Gotchas
 
-- `endGame()` calls `cancelAnimationFrame`, but when it is reached from inside `loop()`, the loop still schedules the next frame afterwards, so the game keeps running behind the overlay.
 - `togglePause()` does not add `hidden` back to the overlay on resume, so the pause screen stays visible while the game runs.
 - The board canvas size in `index.html` must equal `COLS × BLOCK` by `ROWS × BLOCK`. The preview canvas assumes a 4×4 grid of 30px cells (`drawNext()`).
 
