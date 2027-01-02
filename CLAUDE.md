@@ -16,7 +16,7 @@ node --check game.js          # syntax check only, if Node is installed
 
 `index.html` provides the DOM, `style.css` the look, and `game.js` all the logic. `game.js` is loaded as a classic script (not a module) and keeps its state in top-level `let` variables that every function reads and mutates directly. It calls `init()` on load, and the restart button calls it again, so any new state must be reset there.
 
-- **Cell values are color indices.** `board` cells and the nonzero entries of each shape in `PIECES` hold 1–7, which index into `COLORS`. `PIECES`, `COLORS` and the range in `randomPiece()` (hardcoded `7`) must change together.
+- **Cell values are color indices.** `board` cells and the nonzero entries of each shape in `PIECES` hold 1–8, which index into `COLORS`. `PIECES` and `COLORS` must change together; `randomPiece()` takes its range from `PIECES.length`.
 - **All movement is validated by `collide(shape, x, y)`** before `current` is changed: moves, rotation wall kicks, gravity, ghost projection and game-over detection.
 - **Lock chain:** `lockPiece()` → `merge()` → `clearLines()` → `spawn()` → possibly `endGame()`. It is reached from gravity in `loop()` and from soft or hard drop in the `keydown` handler.
 - **HUD updates are explicit.** Code that changes `score`, `lines` or `level` outside the `keydown` handler must call `updateHUD()`.
